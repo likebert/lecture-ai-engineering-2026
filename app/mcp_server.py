@@ -41,6 +41,18 @@ def main() -> None:
         # stdio では標準出力がプロトコルの通信路になるので、print してはいけない
         server.run()
 
+@server.tool()
+def check_lecture_number(lecture_number: int) -> str:
+    """指定された講義回が存在するか確認する。"""
+    if lecture_number < 1 or lecture_number > 6:
+        return (
+            f"第{lecture_number}回は存在しません。"
+            "講義回は1〜6の範囲で指定してください。"
+        )
+
+    return f"第{lecture_number}回は存在します。"
+
 
 if __name__ == "__main__":
     main()
+
